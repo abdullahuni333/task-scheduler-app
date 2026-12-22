@@ -1,5 +1,6 @@
 package com.example.taskschedulerapp
 
+import android.content.Context
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -8,9 +9,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModelProvider.NewInstanceFactory.Companion.instance
 import androidx.navigation.NavHostController
-import androidx.room3.Entity
-import androidx.room3.PrimaryKey
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import androidx.sqlite.driver.AndroidSQLiteDriver
 
 
 @Composable
@@ -23,14 +29,44 @@ fun Box(navController: NavHostController, stats: String, modifier: Modifier) {
     )
 }
 
+@Database(entities = [Account::class, Session::class], version = 1, exportSchema = false)
+abstract class AppDatabase : RoomDatabase() {
+
+    abstract fun ProfileDao(): ProfileDao
+
+    companion object{
+
+    @Volatile
+    private var INSTANCE: AppDatabase? = null
+    fun getDatabase(context: Context): AppDatabase {
+        return INSTANCE ?: synchronized(this) {
+            val instance = Room.databaseBuilder(
+                context.applicationContext,
+                AppDatabase::class.java,
+                "App_Database"
+            )
+                .build()
+            INSTANCE = instance
+            instance
+
+        }
+    }
+}
+}
 
 
-@Entity(tableName = "account")
+
+
+
+
+
+
+@Entity(tableName = "Account")
 data class Account(
     @PrimaryKey(autoGenerate = true) val id: Int,
     val accountName: String,
-    val breakLength: Int,
     val workLength: Int,
+    val breakLength: Int,
     val bigBreakLength: Int,
     val location: String
 )

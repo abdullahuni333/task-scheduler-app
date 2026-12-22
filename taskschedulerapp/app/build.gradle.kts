@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    id("com.google.devtools.ksp") version "2.3.15"
 }
 
 android {
@@ -38,7 +39,7 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.room3.common)
+    implementation(libs.androidx.room.common)
     val nav_version = "2.10.2"
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
@@ -65,5 +66,9 @@ dependencies {
     implementation("androidx.navigation:navigation-dynamic-features-fragment:${nav_version}")
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.compose.material:material-icons-extended")
+    val room_version = "2.7.0"
+    implementation("androidx.room:room-runtime:$room_version")
+    implementation("androidx.room:room-ktx:$room_version")
+    ksp("androidx.room:room-compiler:$room_version")
 }
 
