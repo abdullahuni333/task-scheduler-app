@@ -45,7 +45,7 @@ data class Profile(
     var location: String
 
     )
-var ProfileDefault = Profile("name",10,10,10,"UK")
+var ProfileDefault = Profile("name",1,1,1,"Japan")
 
 @Composable
 fun SettingsPage(navController: NavHostController, modifier: Modifier = Modifier,profile: Profile,viewModel: ProfileViewModel) {
@@ -86,27 +86,27 @@ fun SettingsPage(navController: NavHostController, modifier: Modifier = Modifier
                 DpOffset(150.dp,10.dp)){
                 DropdownMenuItem(
                     text = { Text("1:00") },
-                    onClick = {profile.workLength = 1 }
+                    onClick = {profile.workLength = 10 }
                 )
                 DropdownMenuItem(
                     text = { Text("5:00") },
-                    onClick = {profile.workLength = 1 }
+                    onClick = {profile.workLength = 5 }
                 )
                 DropdownMenuItem(
                     text = { Text("10:00") },
-                    onClick = {profile.workLength = 1 }
+                    onClick = {profile.workLength = 10 }
                 )
                 DropdownMenuItem(
                     text = { Text("15:00") },
-                    onClick = {profile.workLength = 1 }
+                    onClick = {profile.workLength = 15 }
                 )
                 DropdownMenuItem(
                     text = { Text("25:00") },
-                    onClick = {profile.workLength = 1 }
+                    onClick = {profile.workLength = 25 }
                 )
                 DropdownMenuItem(
                     text = { Text("30:00") },
-                    onClick = {profile.workLength = 1 }
+                    onClick = {profile.workLength = 30 }
                 )
 
             }
@@ -121,7 +121,7 @@ fun SettingsPage(navController: NavHostController, modifier: Modifier = Modifier
                 )
                 DropdownMenuItem(
                     text = { Text("5:00") },
-                    onClick = {profile.breakLength = 1 }
+                    onClick = {profile.breakLength = 5 }
                 )
 
             }
@@ -136,8 +136,8 @@ fun SettingsPage(navController: NavHostController, modifier: Modifier = Modifier
                     onClick = {profile.bigBreakLength = 1 }
                 )
                 DropdownMenuItem(
-                    text = { Text("5:00") },
-                    onClick = {profile.bigBreakLength = 1 }
+                    text = { Text("10:00") },
+                    onClick = {profile.bigBreakLength = 10 }
                 )
 
             }
@@ -147,12 +147,12 @@ fun SettingsPage(navController: NavHostController, modifier: Modifier = Modifier
             DropdownMenu(expanded = locationExpanded, onDismissRequest = {locationExpanded =false}, modifier = Modifier,
                 DpOffset(150.dp,10.dp)){
                 DropdownMenuItem(
-                    text = { Text("1:00") },
+                    text = { Text("UK") },
                     onClick = {profile.location = "UK" }
                 )
                 DropdownMenuItem(
-                    text = { Text("5:00") },
-                    onClick = {profile.location = "UK" }
+                    text = { Text("Japan") },
+                    onClick = {profile.location = "JAPAN" }
                 )
 
             }
@@ -168,21 +168,39 @@ fun SettingsPage(navController: NavHostController, modifier: Modifier = Modifier
                     location = profile.location
                     )
                 viewModel.setProfile(savedAccount)
+                //sets saved account as the default
                 ProfileDefault = profile}){
                 Text("save profile")
 
             }
-            Button(onClick = {locationExpanded =true})
+            Button(onClick = {
+
+                //attempted account deletion feature but did not have enough time to implement correctly
+                val savedAccount = Account(0,
+                    accountName = ProfileDefault.profileName,
+                    workLength = ProfileDefault.workLength,
+                    breakLength =  ProfileDefault.breakLength,
+                    bigBreakLength = ProfileDefault.bigBreakLength,
+                    location = ProfileDefault.location
+                )
+                viewModel.deleteProfile(savedAccount)}){
+                Text("delete current profile")
+
+            }
+
+
+
+            Button(onClick = {profileChoiceExpanded = true})
             {Text("Choose profile")}
-            DropdownMenu(expanded = locationExpanded, onDismissRequest = {locationExpanded =false}, modifier = Modifier,
+            DropdownMenu(expanded = profileChoiceExpanded, onDismissRequest = {profileChoiceExpanded =false}, modifier = Modifier,
                 DpOffset(150.dp,10.dp)){
                 DropdownMenuItem(
                     text = { Text("1:00") },
-                    onClick = {profile.workLength = 1 }
+                    onClick = {}
                 )
                 DropdownMenuItem(
                     text = { Text("5:00") },
-                    onClick = {profile.workLength = 1 }
+                    onClick = {}
                 )
 
 
