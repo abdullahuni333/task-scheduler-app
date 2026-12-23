@@ -86,7 +86,7 @@ fun SettingsPage(navController: NavHostController, modifier: Modifier = Modifier
                 DpOffset(150.dp,10.dp)){
                 DropdownMenuItem(
                     text = { Text("1:00") },
-                    onClick = {profile.workLength = 10 }
+                    onClick = {profile.workLength = 1 }
                 )
                 DropdownMenuItem(
                     text = { Text("5:00") },

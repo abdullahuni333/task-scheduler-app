@@ -16,7 +16,7 @@ import androidx.room.Entity
 
 
 
-
+// place holder to demonstrate idea for app
 
 @Composable
 fun StatsDisplay(

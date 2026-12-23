@@ -9,7 +9,7 @@ import androidx.room.RoomDatabase
 
 
 
-
+//database for app
 @Database(entities = [Account::class, Session::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
@@ -42,7 +42,7 @@ abstract class AppDatabase : RoomDatabase() {
 
 
 
-
+//handles the profile inserting
 @Entity(tableName = "Account")
 data class Account(
     @PrimaryKey(autoGenerate = true) val id: Int,
@@ -53,6 +53,7 @@ data class Account(
     val location: String
 )
 
+// unused but would've handled the sessions
 @Entity(tableName = "Session")
 data class Session(
     @PrimaryKey(autoGenerate = true) val id: Int,
