@@ -173,38 +173,46 @@ fun SettingsPage(navController: NavHostController, modifier: Modifier = Modifier
                 Text("save profile")
 
             }
-            Button(onClick = {
-
-                //attempted account deletion feature but did not have enough time to implement correctly
-                val savedAccount = Account(0,
-                    accountName = ProfileDefault.profileName,
-                    workLength = ProfileDefault.workLength,
-                    breakLength =  ProfileDefault.breakLength,
-                    bigBreakLength = ProfileDefault.bigBreakLength,
-                    location = ProfileDefault.location
-                )
-                viewModel.deleteProfile(savedAccount)}){
-                Text("delete current profile")
-
-            }
 
 
 
-            Button(onClick = {profileChoiceExpanded = true})
-            {Text("Choose profile")}
-            DropdownMenu(expanded = profileChoiceExpanded, onDismissRequest = {profileChoiceExpanded =false}, modifier = Modifier,
-                DpOffset(150.dp,10.dp)){
-                DropdownMenuItem(
-                    text = { Text("1:00") },
-                    onClick = {}
-                )
-                DropdownMenuItem(
-                    text = { Text("5:00") },
-                    onClick = {}
-                )
 
 
-            }
+
+            //buttons removed to clean up ui
+
+//            Button(onClick = {
+//
+//                //attempted account deletion feature but did not have enough time to implement correctly
+//                val savedAccount = Account(0,
+//                    accountName = ProfileDefault.profileName,
+//                    workLength = ProfileDefault.workLength,
+//                    breakLength =  ProfileDefault.breakLength,
+//                    bigBreakLength = ProfileDefault.bigBreakLength,
+//                    location = ProfileDefault.location
+//                )
+//                viewModel.deleteProfile(savedAccount)}){
+//                Text("delete current profile")
+//
+//            }
+
+
+//
+//            Button(onClick = {profileChoiceExpanded = true})
+//            {Text("Choose profile")}
+//            DropdownMenu(expanded = profileChoiceExpanded, onDismissRequest = {profileChoiceExpanded =false}, modifier = Modifier,
+//                DpOffset(150.dp,10.dp)){
+//                DropdownMenuItem(
+//                    text = { Text("1:00") },
+//                    onClick = {}
+//                )
+//                DropdownMenuItem(
+//                    text = { Text("5:00") },
+//                    onClick = {}
+//                )
+
+
+//            }
 
         }
     }

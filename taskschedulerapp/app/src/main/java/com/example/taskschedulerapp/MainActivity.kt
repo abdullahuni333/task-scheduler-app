@@ -82,7 +82,7 @@ class MainActivity : ComponentActivity() {
 
 
 
-                    //remenents of the abandoned current location tracking feature
+                    //abandoned current location tracking feature
                     //was able to get the permission request but not make a runtime check
 //                    requestPermissions(
 //                        this,
@@ -245,13 +245,14 @@ fun taskStructure(tasks: MutableList<Task>, modifier: Modifier = Modifier){
         item { Button(onClick = {if(!tasks.isEmpty())tasks.removeAt(tasks.lastIndex)
         })
         {Text("remove task")}}
-        item { Button(onClick = {
+
+        //item { Button(onClick = {
             //was unable to get this working
             //var completedSession = Session(0,ProfileDefault.profileName,currentSession.pomodoros)
             //viewModel.setSession(completedSession)
 
-        })
-        {Text("end session")}}
+       // })
+        //{Text("end session")}}
 
 
     }
